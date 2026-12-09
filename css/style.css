@@ -3730,8 +3730,18 @@ html:has(dialog[open]) {
     border-radius 0.4s,
     box-shadow 0.4s;
 }
-.footer-links li:has(a:hover)::before,
-.footer-links li:has(a:focus-visible)::before {
+.footer-links li {
+  transition:
+    color 0.25s,
+    transform 0.4s var(--ease);
+}
+.footer-links li:hover,
+.footer-links li:focus-within {
+  color: var(--lime);
+  transform: translateX(4px);
+}
+.footer-links li:hover::before,
+.footer-links li:focus-within::before {
   width: 18px;
   border-radius: 3px;
   box-shadow: 0 0 12px var(--lime);

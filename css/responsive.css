@@ -1,0 +1,185 @@
+/* Responsive refinements for small screens. Load after page-specific styles. */
+@media (max-width: 640px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+
+  .nav {
+    gap: 8px;
+    padding: 8px 8px 8px 14px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 64px);
+  }
+
+  .gap h2,
+  .method h2,
+  .cta h2,
+  .sec h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .feed li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 10px;
+  }
+
+  .feed li small {
+    grid-column: 2;
+  }
+
+  .account-dialog {
+    width: calc(100% - 24px);
+  }
+
+  .footer-contact-copy {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .nav {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .nav .brand {
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .nav .brand svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-right {
+    gap: 5px;
+  }
+
+  .nav .user-btn {
+    display: none;
+  }
+
+  .nav .menu-btn {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+  }
+
+  .nav .btn-sm {
+    gap: 6px;
+    height: 34px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 112px 0 90px;
+  }
+
+  .hero h1 {
+    margin: 22px 0;
+    font-size: clamp(34px, 10.5vw, 40px);
+  }
+
+  .hero-ctas {
+    gap: 10px;
+  }
+
+  .hero-ctas .btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .gap,
+  .method,
+  .sec,
+  .cta {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .gap h2,
+  .method h2,
+  .cta h2,
+  .sec h2 {
+    font-size: clamp(30px, 9.5vw, 36px);
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card .num,
+  .chip {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .card .chip {
+    padding: 6px 8px;
+  }
+
+  .account-header {
+    gap: 8px;
+  }
+
+  .account-header .brand {
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .account-header .brand svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .account-back {
+    gap: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .account-main {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .account-card {
+    padding: 26px 18px;
+  }
+
+  .modal-shell {
+    padding: 56px 18px 24px;
+    border-radius: 16px;
+  }
+
+  .sig-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-contact-copy {
+    padding: 26px 18px 220px;
+  }
+
+  .footer-contact h2 {
+    font-size: clamp(28px, 9vw, 34px);
+  }
+
+  .footer-nav {
+    column-gap: 12px;
+  }
+
+  .footer-wordmark {
+    margin-right: -16px;
+    margin-left: -16px;
+    font-size: 34px;
+  }
+}
