@@ -1,0 +1,2017 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ===== START: DOCUMENT METADATA AND STYLESHEETS ===== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HALO — Human Risk Intelligence | Mind Intelligence Lab</title>
+    <meta
+      name="description"
+      content="See human risk before it becomes a security incident. Evidence-based human risk intelligence by Mind Intelligence Lab."
+    />
+    <!-- Original mark: an open "halo" ring around a core node, with one outlier signal -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090a'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23c6f36b' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='44 16' transform='rotate(-40 16 16)'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23c6f36b'/%3E%3Ccircle cx='25' cy='7.5' r='2.2' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- ===== END: DOCUMENT METADATA AND STYLESHEETS ===== -->
+  </head>
+  <body>
+    <!-- ===== START: GLOBAL VISUAL LAYERS ===== -->
+    <!-- WebGL scene (Three.js) renders here -->
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <!-- Intro curtain -->
+    <div class="intro" aria-hidden="true"> 
+      <div class="intro-inner">
+        <svg viewBox="0 0 32 32">
+          <circle
+            cx="16"
+            cy="16"
+            r="9.5"
+            fill="none"
+            stroke="#c6f36b"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-dasharray="44 16"
+            transform="rotate(-40 16 16)"
+          />
+          <circle cx="16" cy="16" r="3.2" fill="#c6f36b" />
+          <circle cx="25" cy="7.5" r="2" fill="#fff" />
+        </svg>
+        <div class="intro-bar"><i></i></div>
+        <span class="intro-label">Mapping human signals</span>
+      </div>
+    </div>
+
+    <!-- ===== END: GLOBAL VISUAL LAYERS ===== -->
+
+    <!-- ===== START: PRIMARY NAVIGATION ===== -->
+    <header>
+      <nav class="nav" data-testid="main-nav">
+        <a href="#top" class="brand" data-testid="nav-logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle
+              cx="16"
+              cy="16"
+              r="9.5"
+              fill="none"
+              stroke="#c6f36b"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-dasharray="44 16"
+              transform="rotate(-40 16 16)"
+            />
+            <circle cx="16" cy="16" r="3.3" fill="#c6f36b" />
+            <circle cx="25" cy="7.5" r="2.1" fill="#fff" />
+          </svg>
+          Mind Intelligence Lab
+        </a>
+        <ul class="nav-links">
+          <li>
+            <a href="#product" data-testid="nav-link-solutions">Solutions</a>
+          </li>
+          <li><a href="#how" data-testid="nav-link-platform">Platform</a></li>
+          <li>
+            <a href="#evidence" data-testid="nav-link-research"
+              >Research &amp; Methodology</a
+            >
+          </li>
+          <li><a href="#proof" data-testid="nav-link-insights">Insights</a></li>
+          <li><a href="#demo" data-testid="nav-link-about">About</a></li>
+        </ul>
+        <div class="nav-right">
+          <a
+            href="account.html"
+            class="user-btn"
+            aria-label="Log in or create an account"
+            data-testid="nav-user-btn"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5" />
+              <path d="M5 20c.7-3.4 3.1-5.2 7-5.2s6.3 1.8 7 5.2" />
+            </svg>
+          </a>
+          <a
+            href="#demo"
+            class="btn btn-primary btn-sm magnetic"
+            data-open-modal="demo"
+            data-testid="nav-book-demo-btn"
+            >Book <span class="label-long">a demo</span>
+            <span class="arrow"
+              ><svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <path d="M2 8h11M9 4l4 4-4 4" /></svg
+              ><svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <path d="M2 8h11M9 4l4 4-4 4" /></svg
+            ></span>
+          </a>
+          <button
+            class="menu-btn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            data-testid="mobile-menu-toggle"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </nav>
+      <div class="mobile-menu" data-testid="mobile-menu">
+        <a href="#product">Solutions</a><a href="#how">Platform</a
+        ><a href="#evidence">Research &amp; Methodology</a
+        ><a href="#proof">Insights</a><a href="#demo">About</a>
+      </div>
+    </header>
+    <!-- ===== END: PRIMARY NAVIGATION ===== -->
+
+    <!-- ===== START: LANDING PAGE SECTIONS ===== -->
+    <main id="top">
+      <!-- ===== START: HERO ===== -->
+      <section class="hero" id="hero" data-key="0" data-testid="hero-section">
+        <div class="wrap">
+          <div class="hero-content">
+            <span class="eyebrow">Human Risk Intelligence</span>
+            <h1 data-testid="hero-title">
+              <span class="line"
+                ><span style="--i: 0">See Human Risk</span></span
+              >
+              <span class="line"
+                ><span style="--i: 1">Before It Becomes</span></span
+              >
+              <span class="line"
+                ><span style="--i: 2">A <em>Security Incident.</em></span></span
+              >
+            </h1>
+            <p class="lede" data-testid="hero-tagline">
+              Identify emerging human risks, assess their significance and take
+              informed action with evidence-based intelligence and structured
+              decision support.
+            </p>
+            <div class="hero-ctas">
+              <a
+                href="#demo"
+                class="btn btn-primary magnetic"
+                data-open-modal="demo"
+                data-testid="hero-book-demo-btn"
+                >Book a demo
+                <span class="arrow"
+                  ><svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  >
+                    <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                  ><svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  >
+                    <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                ></span>
+              </a>
+              <a
+                href="#gap"
+                class="btn btn-ghost magnetic"
+                data-testid="hero-explore-btn"
+                >Explore Solutions</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="scroll-cue">SCROLL</div>
+      </section>
+      <!-- ===== END: HERO ===== -->
+
+      <!-- ===== START: MARQUEE ===== -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span
+            >Identify <i>●</i> <em>Assess</em> <i>●</i> Prioritise <i>●</i>
+            <em>Act earlier</em> <i>●</i> Evidence over instinct <i>●</i></span
+          >
+          <span
+            >Identify <i>●</i> <em>Assess</em> <i>●</i> Prioritise <i>●</i>
+            <em>Act earlier</em> <i>●</i> Evidence over instinct <i>●</i></span
+          >
+        </div>
+      </div>
+      <!-- ===== END: MARQUEE ===== -->
+
+      <!-- ===== START: SECTION 1 — THE HUMAN SECURITY GAP ===== -->
+      <section class="gap s3d" id="gap" data-key="1" data-testid="gap-section">
+        <div class="wrap gap-grid">
+          <div class="gap-copy">
+            <span class="eyebrow reveal">The Human Security Gap</span>
+            <h2 class="reveal" style="--d: 0.08s">
+              Security risks often begin <span>with people,</span> not
+              technology.
+            </h2>
+            <p class="reveal" style="--d: 0.16s">
+              Human risks emerge quietly and evolve long before they become
+              visible incidents. Traditional security approaches often lack the
+              insight and structure needed to recognise these early signals,
+              assess their significance and prioritise a response.
+            </p>
+            <ul class="signals reveal" style="--d: 0.24s">
+              <li>Early behavioural signals <small>01</small></li>
+              <li>Context and significance <small>02</small></li>
+              <li>Structured, defensible action <small>03</small></li>
+            </ul>
+          </div>
+          <div
+            class="photo-wrap reveal"
+            style="--d: 0.1s"
+            data-testid="gap-photo"
+          >
+            <span class="tick tl"></span><span class="tick tr"></span
+            ><span class="tick bl"></span><span class="tick br"></span>
+            <div class="photo" data-cursor="Watch">
+              <img
+                class="photo-poster"
+                src="images/human_security.jpg"
+                alt="Colleagues working together at computers in an office"
+                decoding="async"
+              />
+              <video
+                src="video/human-security-gap.mp4"
+                loop
+                muted
+                playsinline
+                preload="auto"
+                aria-label="Human security risk detection video"
+              ></video>
+              <span class="photo-scan" aria-hidden="true"></span>
+            </div>
+            <div class="photo-tag"><b></b>Signal detected · assessing</div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== END: SECTION 1 — THE HUMAN SECURITY GAP ===== -->
+
+      <!-- ===== START: SECTION 2 — METHOD BENTO ===== -->
+      <section
+        class="method s3d"
+        id="method"
+        data-key="2"
+        data-testid="method-section"
+      >
+        <div class="wrap">
+          <div class="method-head">
+            <div>
+              <span class="eyebrow reveal">The HALO Method</span>
+              <h2 class="reveal" style="--d: 0.08s">
+                From faint signal<br />to
+                <span class="lime">confident decision.</span>
+              </h2>
+            </div>
+            <p class="reveal" style="--d: 0.16s">
+              HALO maps the human layer of your organisation as a living
+              network, so emerging risks surface as signals you can see, weigh
+              and act on.
+            </p>
+          </div>
+          <div class="bento">
+            <article class="card c-a reveal" data-testid="bento-identify">
+              <div class="card-top">
+                <span class="num">01 — IDENTIFY</span
+                ><span class="chip">Signals</span>
+              </div>
+              <svg
+                class="wave"
+                viewBox="0 0 400 120"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0 80 C40 80 50 60 80 62 S120 90 150 78 190 30 220 44 260 96 290 70 340 20 400 36"
+                />
+                <path
+                  d="M0 96 C50 96 70 84 110 88 S170 100 210 92 270 70 310 82 360 74 400 78"
+                />
+              </svg>
+              <div>
+                <h3>Spot emerging human risk early.</h3>
+                <p>
+                  Surface the quiet behavioural and contextual signals that
+                  precede incidents, long before they reach your SOC.
+                </p>
+              </div>
+            </article>
+            <article
+              class="card c-b reveal"
+              style="--d: 0.08s"
+              data-testid="bento-assess"
+            >
+              <div class="card-top">
+                <span class="num">02 — ASSESS</span>
+                <span
+                  class="meter-val"
+                  aria-label="Significance score 78 out of 100"
+                  ><b data-count="78">0</b><small>/100</small></span
+                >
+              </div>
+              <div class="meter" aria-hidden="true">
+                <i style="--h: 30%; --k: 0"></i><i style="--h: 42%; --k: 1"></i
+                ><i style="--h: 38%; --k: 2"></i
+                ><i class="warm" style="--h: 58%; --k: 3"></i
+                ><i class="warm" style="--h: 66%; --k: 4"></i
+                ><i class="hot" style="--h: 88%; --k: 5"></i
+                ><i class="hot" style="--h: 100%; --k: 6"></i>
+              </div>
+              <div>
+                <h3>Weigh what matters.</h3>
+                <p>Evidence-based scoring of significance, not noise.</p>
+              </div>
+            </article>
+            <article
+              class="card c-c reveal"
+              style="--d: 0.12s"
+              data-testid="bento-act"
+            >
+              <div class="card-top"><span class="num">03 — ACT</span></div>
+              <div>
+                <h3>Respond with structure.</h3>
+                <p>
+                  Decision support that helps teams allocate security resources
+                  with greater confidence.
+                </p>
+              </div>
+            </article>
+            <article
+              class="card c-d reveal"
+              style="--d: 0.18s"
+              data-testid="bento-feed"
+            >
+              <div class="card-top">
+                <span class="num">LIVE VIEW</span
+                ><span class="chip">Illustrative</span>
+              </div>
+              <ul class="feed">
+                <li
+                  style="--k: 0"
+                  role="button"
+                  tabindex="0"
+                  data-signal="0"
+                  data-cursor="Open"
+                >
+                  <b class="r"></b>Unusual access pattern · Finance team<small
+                    >ASSESSING</small
+                  >
+                </li>
+                <li
+                  style="--k: 1"
+                  role="button"
+                  tabindex="0"
+                  data-signal="1"
+                  data-cursor="Open"
+                >
+                  <b></b>Training gap identified · Field ops<small
+                    >PRIORITISED</small
+                  >
+                </li>
+                <li
+                  style="--k: 2"
+                  role="button"
+                  tabindex="0"
+                  data-signal="2"
+                  data-cursor="Open"
+                >
+                  <b></b>Policy friction signal · Remote staff<small
+                    >MONITORING</small
+                  >
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- ===== END: SECTION 2 — METHOD BENTO ===== -->
+
+      <!-- ===== START: SECTION 3 — A NEW APPROACH ===== -->
+      <section
+        class="sec s3d approach"
+        id="approach"
+        data-key="3"
+        data-testid="approach-section"
+      >
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="eyebrow r3">A new approach to security</span>
+            <h2 class="r3" style="--d: 0.08s">
+              Turn <span>human signals</span> into<br />actionable intelligence.
+            </h2>
+            <p class="r3" style="--d: 0.16s">
+              Human risk intelligence combines behavioural insight,
+              evidence-based methodology and structured decision support to help
+              organisations identify and manage risk earlier.
+            </p>
+          </div>
+          <div class="tri">
+            <div class="r3 from-l" style="--d: 0.05s">
+              <article
+                class="tilt acard"
+                data-tilt="5"
+                data-testid="approach-identify"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                data-cursor="Details"
+              >
+                <div class="tilt-bg"></div>
+                <div class="t dot-title z2">
+                  <span style="margin-right: auto">Identify</span
+                  ><small>01</small>
+                </div>
+                <div class="img">
+                  <img
+                    src="images/identify.jpg"
+                    alt="A professional studies a tablet while colleagues talk in an office"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <h3 class="z2">Surface the signals that matter</h3>
+                <p class="z1">
+                  Identify behavioural indicators, vulnerabilities and emerging
+                  concerns before they develop into significant security risks.
+                </p>
+                <div class="adetail z2">
+                  <div>
+                    <div class="adetail-in">
+                      <h4>What you get</h4>
+                      <ul class="ticks">
+                        <li>Behavioural indicators mapped in context</li>
+                        <li>Early vulnerability flags, ranked by relevance</li>
+                        <li>One shared view of emerging concerns</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <span class="plus" aria-hidden="true"></span>
+              </article>
+            </div>
+            <div class="r3" style="--d: 0.15s">
+              <article
+                class="tilt acard"
+                data-tilt="5"
+                data-testid="approach-assess"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                data-cursor="Details"
+              >
+                <div class="tilt-bg"></div>
+                <div class="t dot-title z2">
+                  <span style="margin-right: auto">Assess</span
+                  ><small>02</small>
+                </div>
+                <div class="img">
+                  <img
+                    src="images/access.jpg"
+                    alt="Three colleagues reviewing a folder together"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <h3 class="z2">Understand the level of risk</h3>
+                <p class="z1">
+                  Bring evidence, context and professional judgement together to
+                  evaluate concerns consistently and understand their potential
+                  impact.
+                </p>
+                <div class="adetail z2">
+                  <div>
+                    <div class="adetail-in">
+                      <h4>What you get</h4>
+                      <ul class="ticks">
+                        <li>Evidence and context weighed side by side</li>
+                        <li>
+                          Structured professional judgement, applied
+                          consistently
+                        </li>
+                        <li>Clear reasoning you can explain and defend</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <span class="plus" aria-hidden="true"></span>
+              </article>
+            </div>
+            <div class="r3 from-r" style="--d: 0.25s">
+              <article
+                class="tilt acard"
+                data-tilt="5"
+                data-testid="approach-prioritise"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                data-cursor="Details"
+              >
+                <div class="tilt-bg"></div>
+                <div class="t dot-title z2">
+                  <span style="margin-right: auto">Prioritise</span
+                  ><small>03</small>
+                </div>
+                <div class="img">
+                  <img
+                    src="images/Prioritize.jpg"
+                    alt="A team reviewing documents and a laptop around a table"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <h3 class="z2">Focus attention where it matters</h3>
+                <p class="z1">
+                  Distinguish between levels of concern and determine which
+                  people, situations or cases require the greatest attention and
+                  resources.
+                </p>
+                <div class="adetail z2">
+                  <div>
+                    <div class="adetail-in">
+                      <h4>What you get</h4>
+                      <ul class="ticks">
+                        <li>
+                          Levels of concern separated from background noise
+                        </li>
+                        <li>Cases ranked by urgency and potential impact</li>
+                        <li>Resources directed to where they matter most</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <span class="plus" aria-hidden="true"></span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== END: SECTION 3 — A NEW APPROACH ===== -->
+
+      <!-- ===== START: SECTION 4 — OUR PRODUCT ===== -->
+      <section
+        class="sec s3d product"
+        id="product"
+        data-key="4"
+        data-testid="product-section"
+      >
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="eyebrow r3">Our product</span>
+              <h2 class="r3" style="--d: 0.08s">
+                One human risk challenge.<br />One clear
+                <span>path forward.</span>
+              </h2>
+            </div>
+            <p class="r3" style="--d: 0.16s">
+              Research-based security solutions designed for modern
+              organisations to identify human vulnerabilities, assess emerging
+              threats and make informed decisions with greater clarity,
+              consistency and confidence.
+            </p>
+          </div>
+
+          <div class="product-grid">
+            <ul class="plist r3 from-l" data-testid="product-list">
+              <!-- NOTE: copy for MataHari, Sentinel and Executive Protection is placeholder (only Dechefr was shown in the design). -->
+              <li class="pitem">
+                <button
+                  class="pbtn"
+                  type="button"
+                  aria-expanded="false"
+                  data-img="0"
+                >
+                  <small>01</small>MataHari
+                </button>
+                <div class="ppanel">
+                  <div>
+                    <div class="pbody">
+                      <h3>Behavioural Insight</h3>
+                      <p>
+                        From scattered observations to a structured view of
+                        emerging human risk, so concerns are recognised before
+                        they escalate.
+                      </p>
+                      <ul class="ticks">
+                        <li>Recognise early warning signals</li>
+                        <li>Understand context and significance</li>
+                        <li>Support timely, informed action</li>
+                      </ul>
+                      <a href="#demo" class="btn btn-ghost btn-sm"
+                        >Learn more about MataHari
+                        <span class="arrow"
+                          ><svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                          >
+                            <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                          ><svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                          >
+                            <path d="M2 8h11M9 4l4 4-4 4" /></svg></span
+                      ></a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="pitem">
+                <button
+                  class="pbtn"
+                  type="button"
+                  aria-expanded="false"
+                  data-img="1"
+                >
+                  <small>02</small>Sentinel
+                </button>
+                <div class="ppanel">
+                  <div>
+                    <div class="pbody">
+                      <h3>Ongoing Monitoring</h3>
+                      <p>
+                        Track developments over time and reassess concerns as
+                        circumstances change, with evidence you can stand
+                        behind.
+                      </p>
+                      <ul class="ticks">
+                        <li>Maintain continuous awareness</li>
+                        <li>Reassess as situations evolve</li>
+                        <li>Keep decisions consistent and defensible</li>
+                      </ul>
+                      <a href="#demo" class="btn btn-ghost btn-sm"
+                        >Learn more about Sentinel
+                        <span class="arrow"
+                          ><svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                          >
+                            <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                          ><svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                          >
+                            <path d="M2 8h11M9 4l4 4-4 4" /></svg></span
+                      ></a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="pitem on">
+                <button
+                  class="pbtn"
+                  type="button"
+                  aria-expanded="true"
+                  data-img="2"
+                >
+                  <small>03</small>Dechefr
+                </button>
+                <div class="ppanel">
+                  <div>
+                    <div class="pbody">
+                      <div class="plogo">
+                        <svg
+                          viewBox="0 0 32 32"
+                          fill="none"
+                          stroke="#c6f36b"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M16 3.5l10.8 6.25v12.5L16 28.5 5.2 22.25V9.75z"
+                          />
+                          <circle
+                            cx="16"
+                            cy="16"
+                            r="3.6"
+                            fill="#c6f36b"
+                            stroke="none"
+                          />
+                        </svg>
+                        Dechefr
+                      </div>
+                      <h3>Threat Assessment</h3>
+                      <p>
+                        From manually interpreting threatening communication to
+                        systematically identifying indicators of a potential
+                        path.
+                      </p>
+                      <ul class="ticks">
+                        <li>Identify risk before it escalates</li>
+                        <li>Accelerate professional threat assessment</li>
+                        <li>Make risk assessment more consistent</li>
+                      </ul>
+                      <a href="#demo" class="btn btn-primary btn-sm"
+                        >Learn more about Dechefr
+                        <span class="arrow"
+                          ><svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                          >
+                            <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                          ><svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                          >
+                            <path d="M2 8h11M9 4l4 4-4 4" /></svg></span
+                      ></a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="pitem">
+                <button
+                  class="pbtn"
+                  type="button"
+                  aria-expanded="false"
+                  data-img="3"
+                >
+                  <small>04</small>Executive Protection
+                </button>
+                <div class="ppanel">
+                  <div>
+                    <div class="pbody">
+                      <h3>Protective Intelligence</h3>
+                      <p>
+                        Give protection teams structured intelligence to assess
+                        concerns about the people and places they safeguard.
+                      </p>
+                      <ul class="ticks">
+                        <li>Assess concerns consistently</li>
+                        <li>Prioritise cases that need attention</li>
+                        <li>Act with greater confidence</li>
+                      </ul>
+                      <a href="#demo" class="btn btn-ghost btn-sm"
+                        >Learn more about Executive Protection
+                        <span class="arrow"
+                          ><svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                          >
+                            <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                          ><svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                          >
+                            <path d="M2 8h11M9 4l4 4-4 4" /></svg></span
+                      ></a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+
+            <div class="r3 from-r" style="--d: 0.12s">
+              <div
+                class="tilt pshot"
+                data-tilt="7"
+                data-testid="product-visual"
+              >
+                <div class="layer l1" data-depth="-14"></div>
+                <div class="layer l2" data-depth="-8"></div>
+                <div class="frame">
+                  <img
+                    class=""
+                    src="images/product-dechefr.jpg"
+                    alt="Behavioural insight in practice"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <img
+                    class=""
+                    src="images/proof-main.jpg"
+                    alt="Analyst monitoring several screens"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <img
+                    class="on"
+                    src="images/product-dechefr.jpg"
+                    alt="Dechefr threat assessment interface on a monitor"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <img
+                    class=""
+                    src="images/approach-prioritize.jpg"
+                    alt="Protection team reviewing a case"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <div class="badge">
+                  <b></b><span id="pbadge">Dechefr · Threat Assessment</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== END: SECTION 4 — OUR PRODUCT ===== -->
+
+      <!-- ===== START: SECTION 5 — HOW IT WORKS ===== -->
+      <section
+        class="sec s3d how"
+        id="how"
+        data-key="5"
+        data-testid="how-section"
+      >
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="eyebrow r3">How it works</span>
+            <h2 class="r3" style="--d: 0.08s">
+              From early <span>signal</span> to informed action.
+            </h2>
+            <p class="r3" style="--d: 0.16s">
+              A structured approach helps security teams move from uncertainty
+              to clear, defensible decisions.
+            </p>
+          </div>
+
+          <div class="steps r3" data-testid="how-steps">
+            <div
+              class="step up"
+              style="--k: 0; --c: #dbf1b6; --a: #e2f5c4"
+              tabindex="0"
+            >
+              <div class="s-label">
+                <h3>Identify</h3>
+                <p>Surface relevant human-risk signals.</p>
+              </div>
+              <span class="s-dot" aria-hidden="true"></span>
+              <div class="s-circle" aria-hidden="true">
+                <svg
+                  class="s-arc"
+                  viewBox="0 0 200 200"
+                  fill="none"
+                  stroke-linecap="round"
+                >
+                  <path d="M18.8 111.4 A82 82 0 0 0 181.2 111.4" />
+                </svg>
+                <span class="s-num">01</span>
+              </div>
+            </div>
+
+            <div
+              class="step down"
+              style="--k: 1; --c: #d3f0a5; --a: #dcf3b7"
+              tabindex="0"
+            >
+              <div class="s-label">
+                <h3>Assess</h3>
+                <p>Structure information and evaluate the level of concern.</p>
+              </div>
+              <span class="s-dot" aria-hidden="true"></span>
+              <div class="s-circle" aria-hidden="true">
+                <svg
+                  class="s-arc"
+                  viewBox="0 0 200 200"
+                  fill="none"
+                  stroke-linecap="round"
+                >
+                  <path d="M18.8 88.6 A82 82 0 0 1 181.2 88.6" />
+                </svg>
+                <span class="s-num">02</span>
+              </div>
+            </div>
+
+            <div
+              class="step up"
+              style="--k: 2; --c: #cbed95; --a: #cdee9b"
+              tabindex="0"
+            >
+              <div class="s-label">
+                <h3>Prioritize</h3>
+                <p>Determine what requires attention and when.</p>
+              </div>
+              <span class="s-dot" aria-hidden="true"></span>
+              <div class="s-circle" aria-hidden="true">
+                <svg
+                  class="s-arc"
+                  viewBox="0 0 200 200"
+                  fill="none"
+                  stroke-linecap="round"
+                >
+                  <path d="M18.8 111.4 A82 82 0 0 0 181.2 111.4" />
+                </svg>
+                <span class="s-num">03</span>
+              </div>
+            </div>
+
+            <div
+              class="step down"
+              style="--k: 3; --c: #c0e97f; --a: #bfea84"
+              tabindex="0"
+            >
+              <div class="s-label">
+                <h3>Act</h3>
+                <p>Support informed intervention and security decisions.</p>
+              </div>
+              <span class="s-dot" aria-hidden="true"></span>
+              <div class="s-circle" aria-hidden="true">
+                <svg
+                  class="s-arc"
+                  viewBox="0 0 200 200"
+                  fill="none"
+                  stroke-linecap="round"
+                >
+                  <path d="M18.8 88.6 A82 82 0 0 1 181.2 88.6" />
+                </svg>
+                <span class="s-num">04</span>
+              </div>
+            </div>
+
+            <div
+              class="step up"
+              style="--k: 4; --c: #aed96c; --a: #a9d768"
+              tabindex="0"
+            >
+              <div class="s-label">
+                <h3>Follow Up</h3>
+                <p>Track developments and reassess as circumstances change.</p>
+              </div>
+              <span class="s-dot" aria-hidden="true"></span>
+              <div class="s-circle" aria-hidden="true">
+                <svg
+                  class="s-arc"
+                  viewBox="0 0 200 200"
+                  fill="none"
+                  stroke-linecap="round"
+                >
+                  <path d="M18.8 111.4 A82 82 0 0 0 181.2 111.4" />
+                </svg>
+                <span class="s-num">05</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== END: SECTION 5 — HOW IT WORKS ===== -->
+
+      <!-- ===== START: SECTION 6 — CUSTOMER OUTCOMES ===== -->
+      <section
+        class="sec s3d outcomes"
+        id="outcomes"
+        data-key="6"
+        data-testid="outcomes-section"
+      >
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="eyebrow r3">Customer outcomes</span>
+              <h2 class="r3" style="--d: 0.08s">
+                Better intelligence. <span>Earlier decisions.</span> Stronger
+                protection.
+              </h2>
+            </div>
+            <p class="r3" style="--d: 0.16s">
+              Move beyond fragmented information and reactive security processes
+              with a structured approach to human risk. Connect early signals,
+              evidence and professional judgement to help teams make clearer
+              decisions and take timely action before risks escalate.
+            </p>
+          </div>
+          <div class="ogrid">
+            <div class="r3" style="--d: 0.04s">
+              <article
+                class="tilt ocard"
+                data-tilt="6"
+                data-testid="outcome-detection"
+                tabindex="0"
+                data-cursor="Hover"
+              >
+                <div class="tilt-bg"></div>
+                <div class="otop">
+                  <span class="oicon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 32 32"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="14" cy="14" r="8" />
+                      <path d="M20 20l7 7" />
+                      <path d="M10 14h8M14 10v8" />
+                    </svg>
+                  </span>
+                  <span class="idx">01</span>
+                </div>
+                <div class="obody">
+                  <div class="oimg-wrap">
+                    <div class="oimg">
+                      <img
+                        src="images/customer_ot1.jpg"
+                        alt=""
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                  <h3>Earlier detection</h3>
+                  <div class="odetail">
+                    <div>
+                      <p>
+                        Recognise meaningful warning signals before they
+                        escalate.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="r3" style="--d: 0.12s">
+              <article
+                class="tilt ocard"
+                data-tilt="6"
+                data-testid="outcome-decisions"
+                tabindex="0"
+                data-cursor="Hover"
+              >
+                <div class="tilt-bg"></div>
+                <div class="otop">
+                  <span class="oicon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 32 32"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M6 26V14M14 26V6M22 26V18" />
+                      <path d="M4 27h24" />
+                    </svg>
+                  </span>
+                  <span class="idx">02</span>
+                </div>
+                <div class="obody">
+                  <div class="oimg-wrap">
+                    <div class="oimg">
+                      <img
+                        src="images/customer_ot2.jpg"
+                        alt=""
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                  <h3>Better decision support</h3>
+                  <div class="odetail">
+                    <div>
+                      <p>
+                        Give teams structured information for complex security
+                        decisions.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="r3" style="--d: 0.2s">
+              <article
+                class="tilt ocard"
+                data-tilt="6"
+                data-testid="outcome-prioritisation"
+                tabindex="0"
+                data-cursor="Hover"
+              >
+                <div class="tilt-bg"></div>
+                <div class="otop">
+                  <span class="oicon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 32 32"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="6" cy="16" r="2.6" />
+                      <path d="M8.6 16h5.4" />
+                      <path
+                        d="M14 16c3 0 3-8 7-8h3.5M14 16h10.5M14 16c3 0 3 8 7 8h3.5"
+                      />
+                      <circle cx="27" cy="8" r="2" />
+                      <circle cx="27" cy="16" r="2" />
+                      <circle cx="27" cy="24" r="2" />
+                    </svg>
+                  </span>
+                  <span class="idx">03</span>
+                </div>
+                <div class="obody">
+                  <div class="oimg-wrap">
+                    <div class="oimg">
+                      <img
+                        src="images/Prioritize.jpg"
+                        alt=""
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                  <h3>Smarter prioritisation</h3>
+                  <div class="odetail">
+                    <div>
+                      <p>
+                        Focus resources on the people, cases and situations that
+                        need attention.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="r3" style="--d: 0.28s">
+              <article
+                class="tilt ocard"
+                data-tilt="6"
+                data-testid="outcome-operations"
+                tabindex="0"
+                data-cursor="Hover"
+              >
+                <div class="tilt-bg"></div>
+                <div class="otop">
+                  <span class="oicon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 32 32"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M16 4l10 6v12l-10 6-10-6V10z" />
+                      <circle cx="16" cy="16" r="3" />
+                    </svg>
+                  </span>
+                  <span class="idx">04</span>
+                </div>
+                <div class="obody">
+                  <div class="oimg-wrap">
+                    <div class="oimg">
+                      <img
+                        src="images/customer_ot4.jpg"
+                        alt=""
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                  <h3>Effective security operations</h3>
+                  <div class="odetail">
+                    <div>
+                      <p>
+                        Create a consistent approach to managing human risk
+                        across the organisation.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== END: SECTION 6 — CUSTOMER OUTCOMES ===== -->
+
+      <!-- ===== START: SECTION 7 — BUILT ON EVIDENCE ===== -->
+      <section
+        class="sec s3d evidence"
+        id="evidence"
+        data-key="7"
+        data-testid="evidence-section"
+      >
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="eyebrow r3">Research, methodology &amp; security</span>
+            <h2 class="r3" style="--d: 0.08s">
+              Built on evidence.<br />Designed for
+              <span>real-world</span> decisions.
+            </h2>
+            <p class="r3" style="--d: 0.16s">
+              Mind Intelligence Lab combines scientific research, behavioural
+              insight and structured professional judgement to help
+              organisations make more consistent decisions about human risk.
+            </p>
+          </div>
+          <div class="ev r3" style="--d: 0.1s">
+            <div class="ev-cards" data-testid="evidence-cards">
+              <article
+                class="ev-card active"
+                data-testid="evidence-card-1"
+                tabindex="0"
+                data-cursor="Explore"
+              >
+                <div class="ev-bg"></div>
+                <div class="row">
+                  <small>.01</small
+                  ><span class="go" aria-hidden="true"
+                    ><svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                  ></span>
+                </div>
+                <span class="ev-vert" aria-hidden="true"
+                  >Scientific foundation</span
+                >
+                <div class="ev-text">
+                  <h3>Scientific foundation</h3>
+                  <p>
+                    Research-informed approaches combine behavioural science,
+                    professional expertise and evidence-based methodologies to
+                    help organisations better understand human behaviour,
+                    recognise emerging vulnerabilities and make more consistent,
+                    informed decisions about risk.
+                  </p>
+                </div>
+              </article>
+              <article
+                class="ev-card"
+                data-testid="evidence-card-2"
+                tabindex="0"
+                data-cursor="Explore"
+              >
+                <div class="ev-bg"></div>
+                <div class="row">
+                  <small>.02</small
+                  ><span class="go" aria-hidden="true"
+                    ><svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                  ></span>
+                </div>
+                <span class="ev-vert" aria-hidden="true"
+                  >Structured methodology</span
+                >
+                <div class="ev-text">
+                  <h3>Structured methodology</h3>
+                  <p>
+                    Consistent frameworks guide how information is gathered,
+                    weighed and recorded, so assessments can be explained,
+                    reviewed and defended with confidence.
+                  </p>
+                </div>
+              </article>
+              <article
+                class="ev-card"
+                data-testid="evidence-card-3"
+                tabindex="0"
+                data-cursor="Explore"
+              >
+                <div class="ev-bg"></div>
+                <div class="row">
+                  <small>.03</small
+                  ><span class="go" aria-hidden="true"
+                    ><svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                  ></span>
+                </div>
+                <span class="ev-vert" aria-hidden="true"
+                  >Security by design</span
+                >
+                <div class="ev-text">
+                  <h3>Security by design</h3>
+                  <p>
+                    Sensitive information is handled with care. Access controls,
+                    privacy-aware practices and clear governance shape how human
+                    risk intelligence is used.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== END: SECTION 7 — BUILT ON EVIDENCE ===== -->
+
+      <!-- ===== START: SECTION 8 — PROOF & INSIGHT ===== -->
+      <section
+        class="sec s3d proof"
+        id="proof"
+        data-key="8"
+        data-testid="proof-section"
+      >
+        <div class="wrap">
+          <div class="sec-head center">
+            <span class="eyebrow r3">Proof &amp; insight</span>
+            <h2 class="r3" style="--d: 0.08s">
+              Turning <span>human risk intelligence</span><br />into real-world
+              impact.
+            </h2>
+          </div>
+          <!-- NOTE: case-study buttons point to #demo until real case-study pages exist. -->
+          <div class="pr-grid">
+            <div class="r3 from-l">
+              <article
+                class="tilt pcard big"
+                data-tilt="6"
+                data-testid="proof-main"
+              >
+                <div class="tilt-bg"></div>
+                <div class="img z3">
+                  <img
+                    src="images/proof-proactive.jpg"
+                    alt="Analyst wearing a headset at a bank of monitors"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <h3 class="dot-title z2">
+                  From emerging signals to earlier intervention
+                </h3>
+                <p class="z1">
+                  How a security team used structured human-risk intelligence to
+                  identify concerning signals earlier, assess their significance
+                  and take more informed action before risk escalated.
+                </p>
+                <a href="#demo" class="btn btn-primary btn-sm z2"
+                  >Read the case study
+                  <span class="arrow"
+                    ><svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                    ><svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <path d="M2 8h11M9 4l4 4-4 4" /></svg></span
+                ></a>
+              </article>
+            </div>
+            <div class="pr-side">
+              <div class="r3 from-r" style="--d: 0.1s">
+                <article
+                  class="tilt pcard row"
+                  data-tilt="7"
+                  data-testid="proof-consistency"
+                >
+                  <div class="tilt-bg"></div>
+                  <div class="img z3">
+                    <img
+                      src="images/approach-prioritize.jpg"
+                      alt="A presenter explaining data on a large screen"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+                  <div>
+                    <h3 class="dot-title z2">
+                      Bringing greater consistency to complex decisions
+                    </h3>
+                    <p class="z1">
+                      How structured professional judgement helped a security
+                      organisation bring greater consistency, clarity and
+                      evidence to complex threat assessment and decision-making.
+                    </p>
+                    <a href="#demo" class="btn btn-primary btn-sm z2"
+                      >Read the case study
+                      <span class="arrow"
+                        ><svg
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                        ><svg
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M2 8h11M9 4l4 4-4 4" /></svg></span
+                    ></a>
+                  </div>
+                </article>
+              </div>
+              <div class="r3 from-r" style="--d: 0.2s">
+                <article
+                  class="tilt pcard row"
+                  data-tilt="7"
+                  data-testid="proof-proactive"
+                >
+                  <div class="tilt-bg"></div>
+                  <div class="img z3">
+                    <img
+                      src="images/proof-main.jpg"
+                      alt="Team working across several monitors in a dim office"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+                  <div>
+                    <h3 class="dot-title z2">
+                      Creating a more proactive security approach
+                    </h3>
+                    <p class="z1">
+                      How an organisation moved from fragmented reporting and
+                      reactive processes to a structured approach for
+                      prioritising cases and allocating resources.
+                    </p>
+                    <a href="#demo" class="btn btn-primary btn-sm z2"
+                      >Read the case study
+                      <span class="arrow"
+                        ><svg
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                        ><svg
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M2 8h11M9 4l4 4-4 4" /></svg></span
+                    ></a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== END: SECTION 8 — PROOF & INSIGHT ===== -->
+
+      <!-- ===== START: SECTION 9 — CTA ===== -->
+      <section class="cta s3d" id="demo" data-key="3" data-testid="cta-section">
+        <div class="wrap">
+          <span class="eyebrow reveal">Respond earlier</span>
+          <h2 class="reveal" style="--d: 0.08s">
+            Act on human risk <em>while it's still a signal.</em>
+          </h2>
+          <p class="reveal" style="--d: 0.16s">
+            See how Mind Intelligence Lab helps organisations respond earlier
+            and allocate security resources with greater confidence.
+          </p>
+          <div class="reveal" style="--d: 0.24s">
+            <a
+              href="mailto:[demo@your-domain.com]"
+              class="btn btn-primary magnetic"
+              data-open-modal="demo"
+              data-testid="cta-book-demo-btn"
+              >Book a demo
+              <span class="arrow"
+                ><svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                >
+                  <path d="M2 8h11M9 4l4 4-4 4" /></svg
+                ><svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                >
+                  <path d="M2 8h11M9 4l4 4-4 4" /></svg
+              ></span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- ===== END: SECTION 9 — CTA ===== -->
+    </main>
+    <!-- ===== END: LANDING PAGE SECTIONS ===== -->
+
+    <!-- ===== START: SITE FOOTER ===== -->
+    <footer class="site-footer" data-testid="site-footer">
+      <div class="wrap footer-wrap">
+        <!-- ===== START: FOOTER CONTACT ===== -->
+        <div class="footer-contact-frame">
+          <img
+            class="footer-contact-art"
+            src="images/footer-photo.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+          />
+          <section
+            class="footer-contact"
+            aria-labelledby="footer-contact-title"
+          >
+            <div class="footer-contact-copy">
+              <span class="footer-kicker">Contact us</span>
+              <h2 id="footer-contact-title">
+                Know the risk before it becomes the incident.
+              </h2>
+              <p>
+                Discover how Mind Intelligence Lab helps your organisation
+                identify, assess and manage human risk earlier.
+              </p>
+              <a
+                href="#demo"
+                class="btn footer-cta-btn"
+                data-open-modal="demo"
+                data-testid="footer-book-demo-btn"
+                >Book a demo
+                <span class="arrow" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  >
+                    <path d="M2 8h11M9 4l4 4-4 4" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+            <svg
+              class="footer-circuit"
+              viewBox="0 0 480 180"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M0 42h112c24 0 24 30 48 30h68" />
+              <path d="M0 92h180c24 0 24-30 48-30h50" />
+              <path d="M0 142h108c24 0 24-30 48-30h96" />
+              <circle cx="112" cy="42" r="3" />
+              <circle cx="180" cy="92" r="3" />
+              <circle cx="108" cy="142" r="3" />
+            </svg>
+          </section>
+        </div>
+        <!-- ===== END: FOOTER CONTACT ===== -->
+
+        <!-- ===== START: FOOTER NAVIGATION AND LEGAL ===== -->
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-column" data-footer-side="left">
+            <h3>Solutions</h3>
+            <ul class="footer-links">
+              <li><a href="#product">MataHari</a></li>
+              <li><a href="#product">Sentinel</a></li>
+              <li><a href="#product">Dechefr</a></li>
+              <li><a href="#product">Executive Protection</a></li>
+            </ul>
+          </div>
+          <div class="footer-column" data-footer-side="right">
+            <h3>Explore</h3>
+            <ul class="footer-links">
+              <li><a href="#how">Platform</a></li>
+              <li><a href="#evidence">Research &amp; Methodology</a></li>
+              <li><a href="#proof">Insights</a></li>
+              <li><a href="#demo">About</a></li>
+            </ul>
+          </div>
+          <div class="footer-column" data-footer-side="left">
+            <h3>Support</h3>
+            <ul class="footer-links">
+              <li><a href="#demo" data-open-modal="demo">Contact</a></li>
+              <li><a href="account.html">Log in</a></li>
+            </ul>
+          </div>
+          <div class="footer-column" data-footer-side="right">
+            <h3>Company</h3>
+            <ul class="footer-links">
+              <li><a href="#demo">About</a></li>
+              <li><span>Careers</span></li>
+              <li><span>Investor relations</span></li>
+              <li><span>Privacy</span></li>
+              <li><span>Terms</span></li>
+            </ul>
+          </div>
+          <div class="footer-column footer-social" data-footer-side="left">
+            <h3>Follow us on</h3>
+            <div class="footer-social-icons">
+              <span class="chain-line" aria-hidden="true"></span
+              ><a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                data-label="Facebook"
+                data-cursor="Facebook"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    stroke="none"
+                    d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.4V13h2.8v8h3.3z"
+                  /></svg></a
+              ><a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                data-label="Instagram"
+                data-cursor="Instagram"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.2"
+                    cy="6.8"
+                    r="0.9"
+                    fill="currentColor"
+                    stroke="none"
+                  /></svg></a
+              ><a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                data-label="LinkedIn"
+                data-cursor="LinkedIn"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="4"
+                    y="9.5"
+                    width="3"
+                    height="10.5"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                  <circle
+                    cx="5.5"
+                    cy="5.8"
+                    r="1.8"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                  <path
+                    fill="currentColor"
+                    stroke="none"
+                    d="M10 9.5h2.9v1.5c.5-1 1.7-1.8 3.5-1.8 3 0 3.6 2 3.6 4.6V20h-3v-5.4c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20h-3z"
+                  /></svg></a
+              ><a
+                href="https://www.youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                data-label="YouTube"
+                data-cursor="YouTube"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2.5" y="6" width="19" height="12" rx="3.5" />
+                  <path
+                    d="M10.5 9.6v4.8l4.2-2.4z"
+                    fill="currentColor"
+                    stroke="none"
+                  /></svg></a
+              ><a
+                href="https://x.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                data-label="X"
+                data-cursor="X"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 4h3.6L19 20h-3.6z" />
+                  <path d="M18.8 4l-6.2 6.8M5.2 20l6.2-6.8" /></svg></a
+              ><a
+                href="https://www.tiktok.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                data-label="TikTok"
+                data-cursor="TikTok"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 4v10.2a3.4 3.4 0 1 1-3.4-3.4" />
+                  <path d="M14 4c.3 2.3 1.9 3.9 4.5 4.2" /></svg
+              ></a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="footer-legal">
+          <span>
+            © <span id="yr"></span> Mind Intelligence Lab. All rights reserved.
+          </span>
+        </div>
+        <div class="footer-wordmark" aria-hidden="true">
+          Mind Intelligence Lab
+        </div>
+        <!-- ===== END: FOOTER NAVIGATION AND LEGAL ===== -->
+      </div>
+    </footer>
+    <!-- ===== END: SITE FOOTER ===== -->
+
+    <!-- ===== START: ACCOUNT AND DEMO DIALOG ===== -->
+    <dialog
+      class="account-dialog"
+      aria-labelledby="modal-title"
+      data-testid="account-dialog"
+    >
+      <div class="modal-shell">
+        <button
+          class="modal-close"
+          type="button"
+          aria-label="Close dialog"
+          data-close-modal
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <div class="modal-orbit" aria-hidden="true"><i></i><i></i><b></b></div>
+        <div class="modal-content">
+          <span class="eyebrow modal-eyebrow">Mind Intelligence Lab</span>
+          <h2 id="modal-title">Welcome <em>back.</em></h2>
+          <p class="modal-intro" data-modal-intro>
+            Sign in to your account to continue.
+          </p>
+
+          <form class="modal-form" data-modal-view="login">
+            <label
+              >Email address<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@company.com"
+                required
+            /></label>
+            <label
+              >Password<input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+            /></label>
+            <button class="btn btn-primary modal-submit" type="submit">
+              Log in <span aria-hidden="true">→</span>
+            </button>
+            <p class="modal-switch">
+              New to Mind Intelligence Lab?
+              <button type="button" data-switch-modal="register">
+                Create an account
+              </button>
+            </p>
+          </form>
+
+          <form class="modal-form" data-modal-view="register" hidden>
+            <label
+              >Full name<input
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+            /></label>
+            <label
+              >Work email<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@company.com"
+                required
+            /></label>
+            <label
+              >Create password<input
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                placeholder="At least 8 characters"
+                required
+            /></label>
+            <button class="btn btn-primary modal-submit" type="submit">
+              Create account <span aria-hidden="true">→</span>
+            </button>
+            <p class="modal-switch">
+              Already have an account?
+              <button type="button" data-switch-modal="login">Log in</button>
+            </p>
+          </form>
+
+          <form class="modal-form" data-modal-view="demo" hidden>
+            <div class="modal-fields-row">
+              <label
+                >Your name<input
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Your name"
+                  required
+              /></label>
+              <label
+                >Work email<input
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@company.com"
+                  required
+              /></label>
+            </div>
+            <label
+              >Organisation<input
+                name="company"
+                type="text"
+                autocomplete="organization"
+                placeholder="Company or organisation"
+                required
+            /></label>
+            <label
+              >What would you like to explore?
+              <select name="interest" required>
+                <option value="" disabled selected>Select a solution</option>
+                <option>Human risk intelligence</option>
+                <option>Threat assessment</option>
+                <option>Protective intelligence</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <button class="btn btn-primary modal-submit" type="submit">
+              Request a demo <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p class="modal-status" role="status" aria-live="polite"></p>
+          <p class="modal-disclaimer">
+            This prototype form is not connected to an account or booking
+            service.
+          </p>
+        </div>
+      </div>
+    </dialog>
+    <!-- ===== END: ACCOUNT AND DEMO DIALOG ===== -->
+
+    <!-- ===== START: SIGNAL DETAILS DIALOG ===== -->
+    <dialog
+      class="account-dialog signal-dialog"
+      aria-labelledby="signal-title"
+      data-testid="signal-dialog"
+    >
+      <div class="modal-shell">
+        <button
+          class="modal-close"
+          type="button"
+          aria-label="Close dialog"
+          data-close-signal
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <div class="modal-orbit" aria-hidden="true"><i></i><i></i><b></b></div>
+        <div class="modal-content">
+          <span class="eyebrow modal-eyebrow">Live view · Illustrative</span>
+          <h2 id="signal-title">Signal</h2>
+          <p class="modal-intro" data-signal-summary></p>
+          <div class="sig-stages" data-signal-stages aria-label="Stage"></div>
+          <dl class="sig-meta" data-signal-meta></dl>
+          <h4 class="sig-h">Evidence considered</h4>
+          <ul class="ticks" data-signal-evidence></ul>
+          <h4 class="sig-h">Suggested next step</h4>
+          <p class="sig-next" data-signal-next></p>
+          <div class="sig-actions">
+            <button
+              class="btn btn-primary btn-sm"
+              type="button"
+              data-signal-demo
+            >
+              Book a demo
+            </button>
+            <button
+              class="btn btn-ghost btn-sm"
+              type="button"
+              data-close-signal
+            >
+              Close
+            </button>
+          </div>
+          <p class="modal-disclaimer">
+            Sample data shown for illustration only.
+          </p>
+        </div>
+      </div>
+    </dialog>
+    <!-- ===== END: SIGNAL DETAILS DIALOG ===== -->
+
+    <!-- ===== START: FIXED HUD AND SITE CURSOR ===== -->
+    <div class="hud" aria-hidden="true" data-testid="scroll-hud">
+      <span class="hud-count">01 / 10</span>
+      <div class="hud-bars">
+        <i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i
+        ><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i>
+      </div>
+    </div>
+    <div class="cursor-ring" aria-hidden="true"><span></span></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <!-- ===== END: FIXED HUD AND SITE CURSOR ===== -->
+
+    <!-- ===== START: SCRIPT LOADING ===== -->
+    <!-- =========================================================
+     UI SCRIPT (no dependencies): reveals, smooth scroll, HUD,
+     magnetic buttons, menu. Runs even if WebGL fails.
+     ========================================================= -->
+
+    <!-- =========================================================
+     3D SCENE — Three.js r187 (pinned) from cdnjs, ES module
+     ========================================================= -->
+
+    <script type="module" src="js/script.js"></script>
+    <!-- ===== END: SCRIPT LOADING ===== -->
+  </body>
+</html>
